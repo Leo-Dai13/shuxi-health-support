@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="舒息健康 iOS App 技术支持，帮助你连接呼吸机、同步记录和导出报告。">
+  <meta name="theme-color" content="#f7f8f4">
+  <link rel="icon" href="assets/app-icon.png">
+  <title>舒息健康 · 技术支持</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b26;
+      --muted: #505e54;
+      --forest: #294e3e;
+      --paper: #f7f8f4;
+      --line: #dce5da;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--forest); text-underline-offset: .22em; }
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid #376d91;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .frame {
+      width: min(100% - 2rem, 58rem);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding-block: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .brand img { border-radius: .65rem; }
+    .site-header a { font-size: .9rem; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      min-height: 17rem;
+      overflow: hidden;
+      border-radius: 1.4rem;
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .hero-copy {
+      align-self: center;
+      padding: clamp(1.5rem, 5vw, 3rem);
+    }
+
+    .hero-image {
+      background: #44645a url("assets/lake.jpg") center / cover no-repeat;
+    }
+
+    h1, h2, p { margin-block: 0; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.25rem); line-height: 1.25; }
+    h2 { font-size: 1.35rem; }
+    .hero p { color: #e7f0e6; margin-top: .85rem; }
+    section { margin-top: 2rem; }
+    section > h2 { margin-bottom: .75rem; }
+
+    .faq {
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #fff;
+    }
+
+    details { padding: 0 1.15rem; }
+    details + details { border-top: 1px solid var(--line); }
+    summary { cursor: pointer; padding-block: .95rem; font-weight: 650; }
+    summary::marker { color: var(--forest); }
+    details > p, details > ol {
+      color: var(--muted);
+      margin-block: 0 1.1rem;
+    }
+    ol { padding-inline-start: 1.45rem; }
+
+    .contact {
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #edf2e8;
+    }
+    .contact p + p { margin-top: .65rem; }
+    .contact p:last-child { color: var(--muted); }
+    footer { color: var(--muted); font-size: .875rem; padding-block: 1.5rem; }
+
+    @media (max-width: 38rem) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { min-height: 8rem; background-position: center 60%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header frame">
+    <div class="brand">
+      <img src="assets/app-icon.png" alt="" width="36" height="36">
+      <span>舒息健康</span>
+    </div>
+    <a href="#contact">联系支持</a>
+  </header>
+
+  <main class="frame">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>技术支持</h1>
+        <p>舒息健康 iOS App 的蓝牙配对、记录同步与报告导出指南。</p>
+      </div>
+      <div class="hero-image" aria-hidden="true"></div>
+    </div>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <div class="faq">
+        <details open>
+          <summary>怎样连接呼吸机？</summary>
+          <ol>
+            <li>开启 iPhone 的蓝牙，允许舒息健康使用蓝牙。</li>
+            <li>打开兼容呼吸机的数据传输功能，让 iPhone 靠近设备。</li>
+            <li>在 App 的「设备」页点「连接设备」，扫描并选择设备。首次连接时，在 iOS 配对窗口输入呼吸机显示的六位码。</li>
+          </ol>
+        </details>
+        <details>
+          <summary>之前配对过，现在连不上怎么办？</summary>
+          <p>检查蓝牙权限和设备的数据传输开关。如仍无法连接，可在 iPhone「设置 → 蓝牙」中对该设备选择「忽略此设备」，再回到 App 扫描并输入设备显示的新六位码。</p>
+        </details>
+        <details>
+          <summary>怎样同步和查看历史记录？</summary>
+          <p>连接设备后，在「设备」页点「同步记录」。同步完成后，在「记录」页查看报告。如果列表为空，先检查日期和模式筛选。已保存的记录可以离线查看。</p>
+        </details>
+        <details>
+          <summary>怎样导出报告？</summary>
+          <p>打开「设备 → 数据管理 → 导出 CSV」，选择日期范围后导出，并在系统分享面板选择保存位置。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">联系技术支持</h2>
+      <p><a href="mailto:jialedai01@gmail.com">jialedai01@gmail.com</a></p>
+      <p>反馈问题时，请附上 App 版本、iOS 版本、设备型号和复现步骤。请勿发送治疗记录、配对码或设备序列号。</p>
+    </section>
+  </main>
+
+  <footer class="frame">舒息健康 · iOS App</footer>
+</body>
+</html>
